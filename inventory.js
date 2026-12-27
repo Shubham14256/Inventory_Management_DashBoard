@@ -33,9 +33,9 @@ const products = [
 
 
 //writing code for getting the elements whoes stock is greater than zero 
-if(Array.isArray(products)){
-    console.log(Array.isArray(products));
-
+if(!Array.isArray(products)){
+    console.log("No Products Avaiable");
+}else{
 const availableProducts = products.filter(products => products.stock > 0);
 
 console.log("the available products are :",availableProducts);
@@ -50,10 +50,13 @@ console.log("the names of Available products:",availableProductsNames);
 
 //Get available products whose price is greater than ₹1,000.
 
-const availableproductsGetterthan1000 = availableProducts.filter(availableProducts => 
+const availableproductsGetterthan1000 = availableProducts.filter(availableProducts =>
+
     availableProducts.price >1000);
+
     const namesofhigher = availableproductsGetterthan1000.map(product =>
         product.name
+
     );
 
 console.log("Available product price getter than 1000:",namesofhigher);
@@ -70,11 +73,11 @@ console.log("the product having id 3 :",productid3);
 //calculating total inventory value 
 
 const value = products.map(product => product.price*product.stock);
-const totalInventoryValue = value.reduce((result,price) => 
-    (result+price * products.stock),0);
+
+const totalInventoryValue = value.reduce((result,price) =>
+   
+    (result+price),0);
 
 console.log("The total value of Inventory is :" ,totalInventoryValue);
 
-}else{
-    console.log("data is missing or undefine not an array")
 }
